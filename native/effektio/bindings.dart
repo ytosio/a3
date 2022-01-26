@@ -311,18 +311,23 @@ class Api {
   }
 
   /// Create a new client for homeserver at url with storage at data_path
-  Client newClient(
-    String homeUrl,
-    String dataPath,
+  Future<Client> loginNewClient(
+    String username,
+    String password,
+    String basepath,
   ) {
-    final tmp0 = homeUrl;
-    final tmp4 = dataPath;
+    final tmp0 = username;
+    final tmp4 = password;
+    final tmp8 = basepath;
     var tmp1 = 0;
     var tmp2 = 0;
     var tmp3 = 0;
     var tmp5 = 0;
     var tmp6 = 0;
     var tmp7 = 0;
+    var tmp9 = 0;
+    var tmp10 = 0;
+    var tmp11 = 0;
     final tmp0_0 = utf8.encode(tmp0);
     tmp2 = tmp0_0.length;
     final ffi.Pointer<ffi.Uint8> tmp1_0 = this.__allocate(tmp2 * 1, 1);
@@ -337,34 +342,30 @@ class Api {
     tmp5_1.setAll(0, tmp4_0);
     tmp5 = tmp5_0.address;
     tmp7 = tmp6;
-    final tmp8 = _newClient(
+    final tmp8_0 = utf8.encode(tmp8);
+    tmp10 = tmp8_0.length;
+    final ffi.Pointer<ffi.Uint8> tmp9_0 = this.__allocate(tmp10 * 1, 1);
+    final Uint8List tmp9_1 = tmp9_0.asTypedList(tmp10);
+    tmp9_1.setAll(0, tmp8_0);
+    tmp9 = tmp9_0.address;
+    tmp11 = tmp10;
+    final tmp12 = _loginNewClient(
       tmp1,
       tmp2,
       tmp3,
       tmp5,
       tmp6,
       tmp7,
+      tmp9,
+      tmp10,
+      tmp11,
     );
-    final tmp10 = tmp8.arg0;
-    final tmp11 = tmp8.arg1;
-    final tmp12 = tmp8.arg2;
-    final tmp13 = tmp8.arg3;
-    final tmp14 = tmp8.arg4;
-    if (tmp10 == 0) {
-      final ffi.Pointer<ffi.Uint8> tmp11_0 = ffi.Pointer.fromAddress(tmp11);
-      final tmp10_0 = utf8.decode(tmp11_0.asTypedList(tmp12));
-      if (tmp12 > 0) {
-        final ffi.Pointer<ffi.Void> tmp11_0;
-        tmp11_0 = ffi.Pointer.fromAddress(tmp11);
-        this.__deallocate(tmp11_0, tmp13, 1);
-      }
-      throw tmp10_0;
-    }
+    final tmp14 = tmp12;
     final ffi.Pointer<ffi.Void> tmp14_0 = ffi.Pointer.fromAddress(tmp14);
-    final tmp14_1 = _Box(this, tmp14_0, "drop_box_Client");
+    final tmp14_1 = _Box(this, tmp14_0, "__login_new_client_future_drop");
     tmp14_1._finalizer = this._registerFinalizer(tmp14_1);
-    final tmp9 = Client._(this, tmp14_1);
-    return tmp9;
+    final tmp13 = _nativeFuture(tmp14_1, this.__loginNewClientFuturePoll);
+    return tmp13;
   }
 
   String echo(
@@ -428,6 +429,51 @@ class Api {
   late final _deallocate = _deallocatePtr
       .asFunction<void Function(ffi.Pointer<ffi.Uint8>, int, int)>();
 
+  Client? __loginNewClientFuturePoll(
+    int boxed,
+    int postCobject,
+    int port,
+  ) {
+    final tmp0 = boxed;
+    final tmp2 = postCobject;
+    final tmp4 = port;
+    var tmp1 = 0;
+    var tmp3 = 0;
+    var tmp5 = 0;
+    tmp1 = tmp0;
+    tmp3 = tmp2;
+    tmp5 = tmp4;
+    final tmp6 = _loginNewClientFuturePoll(
+      tmp1,
+      tmp3,
+      tmp5,
+    );
+    final tmp8 = tmp6.arg0;
+    final tmp9 = tmp6.arg1;
+    final tmp10 = tmp6.arg2;
+    final tmp11 = tmp6.arg3;
+    final tmp12 = tmp6.arg4;
+    final tmp13 = tmp6.arg5;
+    if (tmp8 == 0) {
+      return null;
+    }
+    if (tmp9 == 0) {
+      final ffi.Pointer<ffi.Uint8> tmp10_0 = ffi.Pointer.fromAddress(tmp10);
+      final tmp9_0 = utf8.decode(tmp10_0.asTypedList(tmp11));
+      if (tmp11 > 0) {
+        final ffi.Pointer<ffi.Void> tmp10_0;
+        tmp10_0 = ffi.Pointer.fromAddress(tmp10);
+        this.__deallocate(tmp10_0, tmp12, 1);
+      }
+      throw tmp9_0;
+    }
+    final ffi.Pointer<ffi.Void> tmp13_0 = ffi.Pointer.fromAddress(tmp13);
+    final tmp13_1 = _Box(this, tmp13_0, "drop_box_Client");
+    tmp13_1._finalizer = this._registerFinalizer(tmp13_1);
+    final tmp7 = Client._(this, tmp13_1);
+    return tmp7;
+  }
+
   bool? __clientLoggedInFuturePoll(
     int boxed,
     int postCobject,
@@ -472,19 +518,25 @@ class Api {
     int,
     int,
   )>();
-  late final _newClientPtr = _lookup<
+  late final _loginNewClientPtr = _lookup<
       ffi.NativeFunction<
-          _NewClientReturn Function(
+          ffi.Int64 Function(
     ffi.Int64,
     ffi.Uint64,
     ffi.Uint64,
     ffi.Int64,
     ffi.Uint64,
     ffi.Uint64,
-  )>>("__new_client");
+    ffi.Int64,
+    ffi.Uint64,
+    ffi.Uint64,
+  )>>("__login_new_client");
 
-  late final _newClient = _newClientPtr.asFunction<
-      _NewClientReturn Function(
+  late final _loginNewClient = _loginNewClientPtr.asFunction<
+      int Function(
+    int,
+    int,
+    int,
     int,
     int,
     int,
@@ -514,6 +566,21 @@ class Api {
 
   late final _clientLoggedIn = _clientLoggedInPtr.asFunction<
       int Function(
+    int,
+  )>();
+  late final _loginNewClientFuturePollPtr = _lookup<
+      ffi.NativeFunction<
+          _LoginNewClientFuturePollReturn Function(
+    ffi.Int64,
+    ffi.Int64,
+    ffi.Int64,
+  )>>("__login_new_client_future_poll");
+
+  late final _loginNewClientFuturePoll =
+      _loginNewClientFuturePollPtr.asFunction<
+          _LoginNewClientFuturePollReturn Function(
+    int,
+    int,
     int,
   )>();
   late final _clientLoggedInFuturePollPtr = _lookup<
@@ -572,19 +639,6 @@ class _InitLoggingReturn extends ffi.Struct {
   external int arg3;
 }
 
-class _NewClientReturn extends ffi.Struct {
-  @ffi.Uint8()
-  external int arg0;
-  @ffi.Int64()
-  external int arg1;
-  @ffi.Uint64()
-  external int arg2;
-  @ffi.Uint64()
-  external int arg3;
-  @ffi.Int64()
-  external int arg4;
-}
-
 class _EchoReturn extends ffi.Struct {
   @ffi.Uint8()
   external int arg0;
@@ -600,6 +654,21 @@ class _EchoReturn extends ffi.Struct {
   external int arg5;
   @ffi.Uint64()
   external int arg6;
+}
+
+class _LoginNewClientFuturePollReturn extends ffi.Struct {
+  @ffi.Uint8()
+  external int arg0;
+  @ffi.Uint8()
+  external int arg1;
+  @ffi.Int64()
+  external int arg2;
+  @ffi.Uint64()
+  external int arg3;
+  @ffi.Uint64()
+  external int arg4;
+  @ffi.Int64()
+  external int arg5;
 }
 
 class _ClientLoggedInFuturePollReturn extends ffi.Struct {
