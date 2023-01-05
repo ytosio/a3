@@ -10,7 +10,7 @@ use futures::stream::StreamExt;
 use tempfile::TempDir;
 
 #[tokio::test]
-async fn sisko_replies_his_message() -> Result<()> {
+async fn sisko_replies_message() -> Result<()> {
     let _ = env_logger::try_init();
 
     let tmp_dir = TempDir::new()?;
@@ -40,7 +40,9 @@ async fn sisko_replies_his_message() -> Result<()> {
     println!("reply: {:?}", ev);
 
     if let Ok(AnyTimelineEvent::MessageLike(evt)) = ev.event.deserialize() {
+        println!("123");
         if let AnyMessageLikeEvent::RoomMessage(MessageLikeEvent::Original(m)) = evt {
+            println!("456");
             assert_eq!(
                 m.content.body(),
                 "> <@sisko:ds9.effektio.org> Hi, everyone\nSorry, it's my bad"
