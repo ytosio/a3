@@ -3,18 +3,11 @@ use serde::{Deserialize, Serialize};
 use std::ops::Deref;
 
 use super::{
-    super::{AnyActerModel, ActerModel, EventMeta, Capability, Store, default_model_execute},
-    TaskList,
-    TASKS_KEY
+    super::{default_model_execute, ActerModel, AnyActerModel, Capability, EventMeta, Store},
+    TaskList, TASKS_KEY,
 };
 
-
-use crate::{
-    events::tasks::{
-        TaskEventContent,
-        TaskUpdateBuilder, TaskUpdateEventContent,
-    },
-};
+use crate::events::tasks::{TaskEventContent, TaskUpdateBuilder, TaskUpdateEventContent};
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
 pub struct Task {
