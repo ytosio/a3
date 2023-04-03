@@ -28,26 +28,14 @@
      inkscape:deskcolor="#d1d1d1"
      showgrid="false"
      inkscape:zoom="1.9666667"
-     inkscape:cx="25.169492"
+     inkscape:cx="25.423728"
      inkscape:cy="254.74576"
      inkscape:window-width="2880"
      inkscape:window-height="1739"
      inkscape:window-x="0"
      inkscape:window-y="0"
      inkscape:window-maximized="1"
-     inkscape:current-layer="layer2" />
-  <g
-     inkscape:groupmode="layer"
-     id="layer2"
-     inkscape:label="bg">
-    <rect
-       style="fill:#1d293e;fill-opacity:1;stroke:none;stroke-width:4.26667"
-       id="rect369"
-       width="512"
-       height="512"
-       x="0"
-       y="0" />
-  </g>
+     inkscape:current-layer="layer1" />
   <g
      inkscape:groupmode="layer"
      id="layer1"
