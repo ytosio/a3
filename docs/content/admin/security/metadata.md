@@ -2,6 +2,6 @@
 title = "Metadata"
 
 sort_by = "weight"
-weight = 1
+weight = 25
 template = "docs/page.html"
 +++
