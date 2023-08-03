@@ -1,6 +1,7 @@
 import 'package:acter/common/snackbars/custom_msg.dart';
 import 'package:acter/common/widgets/default_page_header.dart';
 import 'package:acter/common/themes/app_theme.dart';
+import 'package:acter/features/tasks/widgets/all_tasks_done.dart';
 import 'package:acter/features/tasks/widgets/task_list_card.dart';
 import 'package:acter_flutter_sdk/acter_flutter_sdk_ffi.dart';
 import 'package:atlas_icons/atlas_icons.dart';
@@ -48,40 +49,7 @@ class TasksPage extends ConsumerWidget {
           taskLists.when(
             data: (taskLists) {
               if (taskLists.isEmpty) {
-                return SliverToBoxAdapter(
-                  child: SizedBox(
-                    height: 450,
-                    child: Center(
-                      child: Column(
-                        children: [
-                          Text(
-                            'Congrats!',
-                            style: Theme.of(context).textTheme.titleMedium,
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.all(20),
-                            child: Icon(
-                              Atlas.check_circle_thin,
-                              size: 50.0,
-                              color: Theme.of(context).colorScheme.success,
-                            ),
-                          ),
-                          Text(
-                            'you are done with all your tasks!',
-                            style: Theme.of(context).textTheme.bodyMedium,
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.all(20),
-                            child: Text(
-                              'see open tasks',
-                              style: Theme.of(context).textTheme.bodySmall,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                );
+                return const SliverToBoxAdapter(child: AllTasksDone());
               }
               return SliverList(
                 delegate: SliverChildBuilderDelegate(
