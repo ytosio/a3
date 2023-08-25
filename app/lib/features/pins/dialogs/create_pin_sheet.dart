@@ -6,8 +6,6 @@ import 'package:acter/common/utils/routes.dart';
 import 'package:acter/common/widgets/md_editor_with_preview.dart';
 import 'package:acter/common/widgets/side_sheet.dart';
 import 'package:acter/common/widgets/spaces/select_space_form_field.dart';
-import 'package:acter/features/home/widgets/space_chip.dart';
-import 'package:acter/features/spaces/dialogs/space_selector_sheet.dart';
 import 'package:atlas_icons/atlas_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -15,7 +13,6 @@ import 'package:go_router/go_router.dart';
 
 // interface data providers
 final titleProvider = StateProvider<String>((ref) => '');
-final selectedTypeProvider = StateProvider<String>((ref) => 'link');
 final textProvider = StateProvider<String>((ref) => '');
 final linkProvider = StateProvider<String>((ref) => '');
 
@@ -96,7 +93,9 @@ class _CreatePinSheetConsumerState extends ConsumerState<CreatePinSheet> {
                   ),
                 ),
                 validator: (value) => (value != null && value.isNotEmpty)
-                    ? null
+                    ? textNotifier.state.isEmpty
+                        ? 'Text or URL must be given'
+                        : null
                     : 'Please enter a link',
                 onChanged: (String? value) {
                   linkNotifier.state = value ?? '';
@@ -104,7 +103,9 @@ class _CreatePinSheetConsumerState extends ConsumerState<CreatePinSheet> {
               ),
               MdEditorWithPreview(
                 validator: (value) => (value != null && value.isNotEmpty)
-                    ? null
+                    ? linkNotifier.state.isEmpty
+                        ? 'Text or URL must be given'
+                        : null
                     : 'Please enter a text',
                 onChanged: (String? value) {
                   textNotifier.state = value ?? '';
@@ -145,11 +146,14 @@ class _CreatePinSheetConsumerState extends ConsumerState<CreatePinSheet> {
                 final spaceId = ref.read(selectedSpaceIdProvider);
                 final space = await ref.read(spaceProvider(spaceId!).future);
                 final pinDraft = space.pinDraft();
+                final text = ref.read(textProvider);
+                final url = ref.read(linkProvider);
                 pinDraft.title(ref.read(titleProvider));
-                if (ref.read(selectedTypeProvider) == 'text') {
-                  pinDraft.contentMarkdown(ref.read(textProvider));
-                } else {
-                  pinDraft.url(ref.read(linkProvider));
+                if (text.isNotEmpty) {
+                  pinDraft.contentMarkdown(text);
+                }
+                if (url.isNotEmpty) {
+                  pinDraft.url(url);
                 }
                 final pinId = await pinDraft.send();
                 // reset providers
