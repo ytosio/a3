@@ -35,12 +35,13 @@ class TaskListPage extends ConsumerWidget {
         child: Column(
           children: [
             taskList.maybeWhen(
-                data: (taskList) => TaskListCard(
-                      taskList: taskList,
-                      showDescription: true,
-                      showTitle: false,
-                    ),
-                orElse: () => const Text('loading')),
+              data: (taskList) => TaskListCard(
+                taskList: taskList,
+                showDescription: true,
+                showTitle: false,
+              ),
+              orElse: () => const Text('loading'),
+            ),
             // following: comments
           ],
         ),
