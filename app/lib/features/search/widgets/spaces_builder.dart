@@ -2,12 +2,14 @@ import 'package:acter/common/utils/routes.dart';
 import 'package:acter/features/search/providers/spaces.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 class SpacesBuilder extends ConsumerWidget {
   final Future<void> Function({
     Routes? route,
     bool push,
     String? target,
+    Future<void> Function(BuildContext)? custom,
   }) navigateTo;
 
   const SpacesBuilder({
@@ -39,9 +41,12 @@ class SpacesBuilder extends ConsumerWidget {
                       ],
                     ),
                   ),
-                  onTap: () {
-                    navigateTo(target: e.navigationTarget);
-                  },
+                  onTap: () async => await navigateTo(
+                    custom: (context) async => context.pushNamed(
+                      Routes.space.name,
+                      pathParameters: {'spaceId': e.navigationTargetId},
+                    ),
+                  ),
                 ),
               )
               .toList();
