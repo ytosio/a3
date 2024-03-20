@@ -37,7 +37,7 @@ Future<void> showKickUserDialog(BuildContext context, Member member) async {
           ),
           TextButton(
             onPressed: () async {
-              EasyLoading.show(status: 'Kicking User');
+              EasyLoading.show(status: 'Kicking user');
               try {
                 final maybeReason = reason.text.isNotEmpty ? reason.text : null;
                 await member.kick(maybeReason);
