@@ -10,7 +10,6 @@ final _log = Logger('a3::space::limited-space-list');
 
 Future<void> showLimitedSpaceList(
   BuildContext context,
-  WidgetRef ref,
   String roomId,
 ) async {
   if (!context.mounted) return;
@@ -40,7 +39,7 @@ class LimitedSpaceList extends ConsumerWidget {
     return limitedSpaceIdsData.when(
       data: (spaceList) => spaceListUI(context, spaceList),
       error: (e, s) {
-        _log.severe('Failed to load pin', e, s);
+        _log.severe('Failed to load space', e, s);
         return Text(L10n.of(context).errorLoadingSpaces(e));
       },
       loading: () => const Skeletonizer(
