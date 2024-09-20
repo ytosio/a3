@@ -142,7 +142,7 @@ class SubSpaces extends ConsumerWidget {
     return localCategoryList.when(
       data: (localCategoryListData) {
         final categoryList = CategoryUtils()
-            .getCategorisedSubSpacesWithoutEmptyList(localCategoryListData);
+            .getCategorisedListWithoutEmptyEntries(localCategoryListData);
         return ListView.builder(
           scrollDirection: Axis.vertical,
           shrinkWrap: true,
