@@ -14,6 +14,7 @@ use matrix_sdk_base::ruma::{
     OwnedEventId, OwnedRoomId, OwnedUserId,
 };
 use std::{
+    any::Any,
     collections::{hash_map::Entry, HashMap},
     ops::Deref,
 };
