@@ -4,7 +4,7 @@ use tokio_retry::{
     Retry,
 };
 
-use acter::api::SubscriptionStatus;
+use acter::{api::SubscriptionStatus, ActerModel};
 
 use crate::utils::random_users_with_random_space_under_template;
 
@@ -98,5 +98,11 @@ async fn comment_on_news() -> Result<()> {
     assert_eq!(notification_item.push_style(), "comment");
     let content = notification_item.body().expect("found content");
     assert_eq!(content.body(), "this is great");
+    let parent = notification_item.parent().expect("parent was found");
+
+    assert_eq!(
+        parent.event_id().to_string(),
+        news_entry.event_id().to_string()
+    );
     Ok(())
 }
